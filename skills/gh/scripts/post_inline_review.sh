@@ -1,30 +1,32 @@
 #!/usr/bin/env bash
 # Posts a PR review with inline diff comments anchored to specific code lines.
 #
-# Usage: post_inline_review.sh <OWNER/REPO> <PR_NUMBER> <EVENT> <BODY_FILE> <COMMENTS_FILE>
+# Usage: post_inline_review.sh <OWNER/REPO> <PR_NUMBER> <EVENT> <COMMIT_SHA> <BODY_FILE> <COMMENTS_FILE>
 #
 # Arguments:
-#   OWNER/REPO   - e.g., "myorg/myrepo"
-#   PR_NUMBER    - the pull request number
-#   EVENT        - APPROVE, REQUEST_CHANGES, or COMMENT
-#   BODY_FILE    - path to file containing the overall review body text
+#   OWNER/REPO    - e.g., "myorg/myrepo"
+#   PR_NUMBER     - the pull request number
+#   EVENT         - APPROVE, REQUEST_CHANGES, or COMMENT
+#   COMMIT_SHA    - the commit that was reviewed; comment lines refer to it
+#   BODY_FILE     - path to file containing the overall review body text
 #   COMMENTS_FILE - path to JSON file with comments array:
 #                   [{"path": "file.py", "line": 42, "body": "comment text"}, ...]
 #                   Optional: "start_line" for multi-line comments
 
 set -euo pipefail
 
+if [ $# -ne 6 ]; then
+    echo "Usage: $0 <owner/repo> <pr_number> <event> <commit_sha> <body_file> <comments_file>" >&2
+    echo "  event: APPROVE, REQUEST_CHANGES, or COMMENT" >&2
+    exit 1
+fi
+
 OWNER_REPO=$1
 PR_NUMBER=$2
 EVENT=$3
-BODY_FILE=$4
-COMMENTS_FILE=$5
-
-if [ -z "$OWNER_REPO" ] || [ -z "$PR_NUMBER" ] || [ -z "$EVENT" ] || [ -z "$BODY_FILE" ] || [ -z "$COMMENTS_FILE" ]; then
-    echo "Usage: $0 <owner/repo> <pr_number> <event> <body_file> <comments_file>"
-    echo "  event: APPROVE, REQUEST_CHANGES, or COMMENT"
-    exit 1
-fi
+COMMIT_ID=$4
+BODY_FILE=$5
+COMMENTS_FILE=$6
 
 # Validate event type
 case "$EVENT" in
@@ -34,13 +36,6 @@ case "$EVENT" in
         exit 1
         ;;
 esac
-
-# Fetch the HEAD commit SHA of the PR
-COMMIT_ID=$(gh pr view "$PR_NUMBER" -R "$OWNER_REPO" --json headRefOid --jq '.headRefOid')
-if [ -z "$COMMIT_ID" ]; then
-    echo "Error: Could not fetch HEAD commit SHA for PR #$PR_NUMBER"
-    exit 1
-fi
 
 # Read body text
 BODY=$(cat "$BODY_FILE")

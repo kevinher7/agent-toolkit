@@ -60,12 +60,12 @@ Before switching branches or pulling, inspect `git status --short`. If there are
 ### Next Steps
 
 Tell me what to do:
-- **"Approve"** - approve the PR (use /work:gh to post approval)
+- **"Approve"** - approve the PR (use the gh skill to post approval)
 - **"Comment on W1"** - add a follow-up inline comment
 - **"Request changes on W1, W2"** - block again with updated comments
 - **Language override**: say "in English" or "in Japanese" (otherwise auto-detected from PR author)
 
-6. **Post to GitHub**: When the user decides, use the /work:gh skill to post the follow-up review with language auto-detection.
+6. **Post to GitHub**: When the user decides, use the gh skill to post the follow-up review with language auto-detection.
 
 ## Important Notes
 
