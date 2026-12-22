@@ -76,7 +76,7 @@ Tell me what to do with each finding:
 
 Example: "Request changes on C1, W1-W3. Suggest I1. Skip the rest."
 
-I will then use the /work:gh skill to post the selected issues as inline diff comments (for issues with file+line references) or PR-level comments (for general issues).
+I will then use the gh skill to post the selected issues as inline diff comments (for issues with file+line references) or PR-level comments (for general issues).
 
 
 ## File classification rules

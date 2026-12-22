@@ -20,9 +20,10 @@ claude --plugin-dir /absolute/path/to/agent-toolkit/plugins/work
 ```
 
 Use `/work:bee-review` or `/work:honeycomb-review` for a combined domain and type
-review, and `/work:rereview` to check previously reported findings. `/work:gh`
-posts reviews, comments, and selected findings; `/work:fetch-review` lists
-the open fixes from a PR review. Posting requires your selection or request.
+review, and `/work:rereview` to check previously reported findings.
+`/work:fetch-review` lists the open fixes from a PR review. The shared `gh` skill
+posts reviews, comments, and selected findings. Posting requires your selection
+or request.
 
 Install Bash, Git, `gh`, and `jq`, then authenticate with `gh auth login`.
 Bee type checks need Poetry with `ty`, or `ty` on PATH. Honeycomb needs Node.js
