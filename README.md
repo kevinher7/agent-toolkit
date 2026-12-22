@@ -5,8 +5,8 @@ Personal skills for Claude Code, Codex, and OpenCode, plus a Claude-only work pl
 ## Nix integration
 
 This repository is intended to be consumed as a pinned, non-flake input by
-`nixos-config`. Home Manager installs the shared skills and commands for enabled
-tools, and the work plugin for Claude Code on the macbook only.
+`nixos-config`. Home Manager installs the shared skills for enabled tools, and
+the work plugin for Claude Code on the macbook only.
 
 Content lives here; packages, settings, hooks, and host enablement belong in
 `nixos-config`. Update its input lock and rebuild to deploy toolkit changes.
